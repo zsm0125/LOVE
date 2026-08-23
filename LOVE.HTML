@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>💖 给陈垚的告白 💖</title>
+    <style>
+        /* ===== 全局重置 & 字体 ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(145deg, #1a0b1a 0%, #2d142c 40%, #3d1f3a 100%);
+            font-family: 'Segoe UI', 'PingFang SC', Roboto, 'Helvetica Neue', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ===== 背景浮动粒子（星星 + 小爱心） ===== */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ===== 主卡片 ===== */
+        .love-card {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 240, 245, 0.08);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border-radius: 60px 60px 80px 80px;
+            padding: 50px 45px 55px;
+            max-width: 580px;
+            width: 92%;
+            box-shadow:
+                0 30px 60px rgba(0, 0, 0, 0.6),
+                0 0 0 1px rgba(255, 200, 220, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            text-align: center;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: card-float 6s ease-in-out infinite;
+        }
+
+        .love-card:hover {
+            transform: scale(1.02) translateY(-4px);
+        }
+
+        @keyframes card-float {
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        /* ===== 标题区 ===== */
+        .title-block {
+            margin-bottom: 16px;
+        }
+
+        .heart-big {
+            display: inline-block;
+            font-size: 68px;
+            line-height: 1;
+            animation: heart-beat 1.2s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 80, 120, 0.5));
+        }
+
+        @keyframes heart-beat {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            15% {
+                transform: scale(1.25);
+            }
+            30% {
+                transform: scale(1);
+            }
+            45% {
+                transform: scale(1.15);
+            }
+            60% {
+                transform: scale(1);
+            }
+        }
+
+        .greeting {
+            font-size: 22px;
+            font-weight: 400;
+            color: rgba(255, 220, 235, 0.85);
+            letter-spacing: 4px;
+            margin-top: 4px;
+            text-shadow: 0 2px 12px rgba(255, 100, 150, 0.2);
+        }
+
+        .name {
+            font-size: 52px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 30%, #fbc2eb 70%, #ff9a9e 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 4s ease-in-out infinite;
+            letter-spacing: 4px;
+            margin: 6px 0 2px;
+            text-shadow: 0 0 40px rgba(255, 120, 160, 0.2);
+        }
+
+        @keyframes gradient-shift {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .sub-name {
+            font-size: 18px;
+            color: rgba(255, 200, 215, 0.7);
+            letter-spacing: 6px;
+            font-weight: 300;
+            margin-bottom: 10px;
+        }
+
+        /* ===== 表白正文 ===== */
+        .message {
+            font-size: 19px;
+            line-height: 1.9;
+            color: rgba(255, 235, 240, 0.92);
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 32px;
+            padding: 28px 24px;
+            margin: 18px 0 28px;
+            border: 1px solid rgba(255, 200, 220, 0.12);
+            backdrop-filter: blur(4px);
+            box-shadow: inset 0 4px 20px rgba(255, 200, 220, 0.04);
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .message .highlight {
+            color: #ffb3c6;
+            font-weight: 500;
+            text-shadow: 0 0 20px rgba(255, 150, 180, 0.25);
+        }
+
+        .message .emoji-big {
+            font-size: 24px;
+            display: inline-block;
+        }
+
+        /* ===== 按钮区域 ===== */
+        .actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+
+        .btn {
+            padding: 14px 42px;
+            border: none;
+            border-radius: 60px;
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+            font-family: inherit;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #ff6b8a, #ee3b6b);
+            color: #fff;
+            box-shadow: 0 8px 30px rgba(238, 59, 107, 0.4);
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.08) translateY(-3px);
+            box-shadow: 0 14px 40px rgba(238, 59, 107, 0.55);
+        }
+
+        .btn-yes:active {
+            transform: scale(0.95);
+        }
+
+        .btn-no {
+            background: rgba(255, 255, 255, 0.06);
+            color: rgba(255, 220, 230, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(4px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-no:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: rgba(255, 240, 245, 0.9);
+            transform: scale(1.04);
+            border-color: rgba(255, 200, 220, 0.25);
+        }
+
+        .btn-no:active {
+            transform: scale(0.92);
+        }
+
+        /* ===== 点击“接受”后的惊喜 ===== */
+        .surprise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .surprise-text {
+            font-size: clamp(32px, 10vw, 80px);
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 0 0 40px rgba(255, 100, 150, 0.8), 0 0 80px rgba(255, 50, 100, 0.5);
+            opacity: 0;
+            transform: scale(0.6);
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            letter-spacing: 6px;
+            background: linear-gradient(135deg, #ffdde1, #ff9a9e, #fad0c4, #fbc2eb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        .surprise-text.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* ===== 飘落爱心（庆祝时触发） ===== */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 998;
+            overflow: hidden;
+        }
+
+        .confetti-heart {
+            position: absolute;
+            top: -60px;
+            font-size: 28px;
+            animation: confetti-fall linear forwards;
+            opacity: 0.9;
+            filter: drop-shadow(0 4px 12px rgba(255, 80, 120, 0.3));
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg) scale(1.2);
+                opacity: 0.2;
+            }
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 500px) {
+            .love-card {
+                padding: 34px 24px 40px;
+                border-radius: 40px;
+            }
+            .name {
+                font-size: 38px;
+            }
+            .greeting {
+                font-size: 18px;
+            }
+            .message {
+                font-size: 16px;
+                padding: 20px 16px;
+            }
+            .btn {
+                padding: 12px 28px;
+                font-size: 17px;
+            }
+            .heart-big {
+                font-size: 50px;
+            }
+            .actions {
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .name {
+                font-size: 30px;
+            }
+            .btn {
+                padding: 10px 20px;
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== 背景粒子画布 ===== -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- ===== 主卡片 ===== -->
+    <div class="love-card" id="loveCard">
+        <div class="title-block">
+            <div class="heart-big">💖</div>
+            <div class="greeting">✨ 致 · 我 的 心 上 人 ✨</div>
+            <div class="name">陈 垚</div>
+            <div class="sub-name">♡ 你是我藏在心底的欢喜 ♡</div>
+        </div>
+
+        <div class="message" id="messageBox">
+            <span class="emoji-big">🌹</span>
+            从见到你的那一刻起，我的世界便有了光。<br />
+            你的笑容是 <span class="highlight">最美的风景</span>，
+            你的名字是我写过 <span class="highlight">最温柔的诗</span>。<br />
+            <span style="font-size:22px; display:inline-block; margin-top:6px;">💕 陈垚，我喜欢你 💕</span>
+            <br />
+            <span style="font-size:14px; opacity:0.7; display:block; margin-top:8px;">
+                —— 你愿意和我一起，写下属于我们的故事吗？
+            </span>
+        </div>
+
+        <div class="actions">
+            <button class="btn btn-yes" id="btnYes">💞 我 愿 意</button>
+            <button class="btn btn-no" id="btnNo">💔 再想想</button>
+        </div>
+    </div>
+
+    <!-- ===== 惊喜大文字（点击愿意后显示） ===== -->
+    <div class="surprise-overlay" id="surpriseOverlay">
+        <div class="surprise-text" id="surpriseText">
+            💖 陈垚 💖<br />
+            <span style="font-size:0.5em; -webkit-text-fill-color: #ffb3c6;">
+                你是我最想留住的幸运 ✨
+            </span>
+        </div>
+    </div>
+
+    <!-- ===== 飘落容器 ===== -->
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <script>
+        // ============================================================
+        //  1. 背景粒子（星星 + 小爱心）
+        // ============================================================
+        (function initParticles() {
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            let w, h;
+            const particles = [];
+            const COUNT = 90;
+            const SYMBOLS = ['✦', '❤', '♥', '·', '✧'];
+
+            function resize() {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            class Particle {
+                constructor() {
+                    this.reset();
+                }
+                reset() {
+                    this.x = Math.random() * w;
+                    this.y = Math.random() * h;
+                    this.size = Math.random() * 12 + 6;
+                    this.speedX = (Math.random() - 0.5) * 0.25;
+                    this.speedY = (Math.random() - 0.5) * 0.25 - 0.08;
+                    this.opacity = Math.random() * 0.4 + 0.15;
+                    this.symbol = SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)];
+                    this.life = Math.random() * 300 + 200;
+                    this.maxLife = this.life;
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    this.life -= 1;
+                    if (this.life < 0 || this.x < -20 || this.x > w + 20 || this.y < -20 || this.y > h + 20) {
+                        this.reset();
+                        this.y = Math.random() * h;
+                        this.life = this.maxLife;
+                    }
+                    // 微弱的飘动
+                    this.speedX += (Math.random() - 0.5) * 0.008;
+                    this.speedY += (Math.random() - 0.5) * 0.008;
+                    this.speedX = Math.max(-0.3, Math.min(0.3, this.speedX));
+                    this.speedY = Math.max(-0.3, Math.min(0.3, this.speedY));
+                }
+                draw() {
+                    const alpha = this.opacity * (this.life / this.maxLife);
+                    ctx.font = `${this.size}px "Segoe UI", "Arial Unicode MS", sans-serif`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillStyle = `rgba(255, 200, 220, ${alpha})`;
+                    if (this.symbol === '❤' || this.symbol === '♥') {
+                        ctx.shadowColor = 'rgba(255, 80, 120, 0.2)';
+                        ctx.shadowBlur = 12;
+                    } else {
+                        ctx.shadowBlur = 4;
+                        ctx.shadowColor = 'rgba(255, 200, 220, 0.1)';
+                    }
+                    ctx.fillText(this.symbol, this.x, this.y);
+                    ctx.shadowBlur = 0;
+                }
+            }
+
+            for (let i = 0; i < COUNT; i++) {
+                particles.push(new Particle());
+            }
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, w, h);
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+                requestAnimationFrame(animateParticles);
+            }
+            animateParticles();
+        })();
+
+        // ============================================================
+        //  2. 交互逻辑
+        // ============================================================
+        const btnYes = document.getElementById('btnYes');
+        const btnNo = document.getElementById('btnNo');
+        const surpriseText = document.getElementById('surpriseText');
+        const surpriseOverlay = document.getElementById('surpriseOverlay');
+        const confettiContainer = document.getElementById('confettiContainer');
+        const loveCard = document.getElementById('loveCard');
+        const messageBox = document.getElementById('messageBox');
+
+        // ---- 2-a 愿意按钮 ----
+        btnYes.addEventListener('click', function(e) {
+            // 显示惊喜大文字
+            surpriseText.classList.add('show');
+            // 放烟花（飘落爱心）
+            launchConfetti(80);
+            // 卡片震动 + 变色
+            loveCard.style.transition = 'all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)';
+            loveCard.style.transform = 'scale(1.06)';
+            loveCard.style.boxShadow = '0 0 60px rgba(255, 80, 120, 0.5), 0 0 120px rgba(255, 50, 100, 0.2)';
+            // 修改信息
+            messageBox.innerHTML = `
+                        <span style="font-size:32px; display:block; margin-bottom:10px;">🥰</span>
+                        <span style="font-size:22px; font-weight:500; color:#ffb3c6;">
+                            陈垚，谢谢你愿意 ❤️
+                        </span>
+                        <br />
+                        <span style="font-size:17px; opacity:0.85; display:block; margin-top:10px;">
+                            往后余生，目光所至，全是你。
+                        </span>
+                        <span style="font-size:14px; opacity:0.6; display:block; margin-top:6px;">
+                            —— 我会用一辈子来证明这个选择是对的。
+                        </span>
+                    `;
+            // 禁用按钮
+            btnYes.disabled = true;
+            btnNo.disabled = true;
+            btnYes.style.opacity = '0.6';
+            btnNo.style.opacity = '0.3';
+            btnNo.style.cursor = 'default';
+            btnYes.style.cursor = 'default';
+
+            // 持续飘落
+            let count = 0;
+            const interval = setInterval(() => {
+                if (count > 6) { clearInterval(interval); return; }
+                launchConfetti(20);
+                count++;
+            }, 900);
+        });
+
+        // ---- 2-b 拒绝按钮（傲娇彩蛋） ----
+        btnNo.addEventListener('click', function() {
+            // 换一句俏皮话
+            const msgs = [
+                '🥺 你舍得拒绝我吗… 再想想嘛～',
+                '😤 哼！我不信，你一定是手滑了！',
+                '😭 我的心好痛… 你确定吗？',
+                '🤔 你刚刚是不是被猫踩了键盘？',
+                '😘 别闹了，我知道你也喜欢我～',
+                '💕 再给你一次机会，认真选哦！',
+                '🌹 你忍心让这颗心碎掉吗…',
+                '✨ 命运告诉我，你应该选 “我愿意” ✨'
+            ];
+            const randomMsg = msgs[Math.floor(Math.random() * msgs.length)];
+            messageBox.innerHTML = `
+                        <span style="font-size:24px; display:block; margin-bottom:6px;">😜</span>
+                        <span style="font-size:18px; color:#ffb3c6;">${randomMsg}</span>
+                        <br />
+                        <span style="font-size:13px; opacity:0.5; display:block; margin-top:8px;">
+                            （点 “我愿意” 有惊喜哦～）
+                        </span>
+                    `;
+            // 小抖动
+            loveCard.style.transform = 'translateX(-6px)';
+            setTimeout(() => { loveCard.style.transform = 'translateX(6px)'; }, 80);
+            setTimeout(() => { loveCard.style.transform = 'translateX(-4px)'; }, 160);
+            setTimeout(() => { loveCard.style.transform = 'translateX(4px)'; }, 240);
+            setTimeout(() => { loveCard.style.transform = 'translateX(0)'; }, 320);
+
+            // 改变按钮文字
+            btnNo.textContent = '💔 再想想';
+            btnNo.style.transform = 'scale(0.92)';
+            setTimeout(() => { btnNo.style.transform = 'scale(1)'; }, 300);
+        });
+
+        // ---- 2-c 飘落爱心（Confetti） ----
+        function launchConfetti(count = 50) {
+            const hearts = ['❤', '♥', '💖', '💗', '💕', '✨', '🌸', '🌺'];
+            const container = confettiContainer;
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'confetti-heart';
+                el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                const left = Math.random() * 100;
+                const size = Math.random() * 20 + 18;
+                const duration = Math.random() * 3 + 3;
+                const delay = Math.random() * 2;
+                const rotateStart = Math.random() * 360;
+                el.style.left = left + '%';
+                el.style.fontSize = size + 'px';
+                el.style.animationDuration = duration + 's';
+                el.style.animationDelay = delay + 's';
+                el.style.transform = `rotate(${rotateStart}deg)`;
+                // 随机颜色倾向
+                const hue = 340 + Math.random() * 30;
+                const sat = 70 + Math.random() * 30;
+                const lig = 60 + Math.random() * 30;
+                el.style.color = `hsl(${hue}, ${sat}%, ${lig}%)`;
+                container.appendChild(el);
+                // 自动移除
+                setTimeout(() => {
+                    if (el.parentNode) el.parentNode.removeChild(el);
+                }, (duration + delay) * 1000 + 200);
+            }
+        }
+
+        // ---- 2-d 页面加载后自动飘落一点 ----
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                launchConfetti(18);
+            }, 600);
+            setTimeout(() => {
+                launchConfetti(12);
+            }, 1800);
+        });
+
+        // ---- 2-e 鼠标移动卡片微光效（氛围） ----
+        document.addEventListener('mousemove', function(e) {
+            const x = (e.clientX / window.innerWidth - 0.5) * 2;
+            const y = (e.clientY / window.innerHeight - 0.5) * 2;
+            const card = document.getElementById('loveCard');
+            const shadowX = x * 12;
+            const shadowY = y * 12;
+            card.style.boxShadow = `
+                        ${shadowX}px ${shadowY}px 60px rgba(0,0,0,0.5),
+                        0 0 0 1px rgba(255,200,220,0.12),
+                        inset 0 1px 0 rgba(255,255,255,0.06)
+                    `;
+        });
+
+        console.log('💖 陈垚，我喜欢你！💖');
+    </script>
+
+</body>
+</html>
